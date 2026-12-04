@@ -1,0 +1,1 @@
+# ChiroSono\n\nAppli web installable pour apprendre les chauves-souris de France : sonogrammes interactifs (expansion de temps ×10), mesure de FME, types de signaux, groupes acoustiques, duels de sosies, quiz d'écologie et fiches espèces.\n\nSons : xeno-canto.org (auteurs et licences cités dans l'appli). Photos et cartes : iNaturalist (licences Creative Commons).\n
