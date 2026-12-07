@@ -290,6 +290,22 @@ nav.tabs a[aria-current]{background:#e3a65e;color:#1a130b}
 .meter{background:#10171c}
 footer::before{opacity:.9;filter:brightness(1.6)}
 .bar{background:#10171c}
+.idf{margin-top:26px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--sh)}
+.idf>h2{font-size:1.35rem;color:#e3a65e;margin-bottom:12px}
+.idgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}@media (max-width:760px){.idgrid{grid-template-columns:1fr}}
+.idf h3{font-size:1rem;margin-bottom:8px;color:#8fbf86}
+ul.crit,ul.cfx{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.crit li{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:baseline;font-size:.94rem}@media (max-width:600px){ul.crit li{grid-template-columns:auto 1fr}ul.crit li>span:last-child{grid-column:1/-1}}
+.stars{color:#f2c27e;letter-spacing:-1px;font-size:.85rem;white-space:nowrap}
+.tg{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.tg.tv{background:#1c2e24;color:#8fbf86}.tg.tm{background:#33251a;color:#e3a65e}.tg.ta{background:#182a38;color:#7fb2d6}.tg.te{background:#291f35;color:#a996d3}
+ul.cfx li{display:grid;gap:2px;font-size:.92rem;border-left:3px solid var(--line);padding-left:10px}
+ul.cfx li a,ul.cfx li b{font-weight:800;color:var(--fg)}ul.cfx li span{color:var(--mute)}
+.tip{margin:12px 0 0;font-size:.92rem;background:#33261a;border-radius:10px;padding:8px 12px}
+.legend-id{margin:14px 0 0;font-size:.8rem}
+.barat{background:#121b21;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.barat small{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:4px}
+.barat ul{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:.88rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -326,7 +342,7 @@ footer::before{opacity:.9;filter:brightness(1.6)}
 <section id="v-fiche" hidden><div id="fiche"></div></section>
 <section id="v-echelle" hidden><div id="echelle"></div></section>
 <section id="v-progres" hidden><div id="progres"></div></section>
-<footer>Sons : <a href="https://xeno-canto.org" target="_blank" rel="noopener">xeno-canto.org</a>, extraits de 1,5 s rejoués en expansion de temps ×10 (auteurs et licences cités avec chaque son). FME mesurées automatiquement sur ces extraits : ordre de grandeur, pas une détermination. Photos et cartes : <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a> (licences Creative Commons). Fiches : statuts d'après la Liste rouge des mammifères de France (UICN France, MNHN, SFEPM, ONCFS 2017) et la directive Habitats ; morphologie d'après les fiches <a href="https://inpn.mnhn.fr" target="_blank" rel="noopener">INPN</a> (Arthur &amp; Lemaire 2009) ; FME d'après la clé acoustique de Plecotus/Natagora (méthode Barataud). Sources détaillées en bas de chaque fiche. Ne manipulez jamais une chauve-souris sans formation et autorisation.</footer>
+<footer>Sons : <a href="https://xeno-canto.org" target="_blank" rel="noopener">xeno-canto.org</a>, extraits de 1,5 s rejoués en expansion de temps ×10 (auteurs et licences cités avec chaque son). FME mesurées automatiquement sur ces extraits : ordre de grandeur, pas une détermination. Photos et cartes : <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a> (licences Creative Commons). Fiches : statuts d'après la Liste rouge des mammifères de France (UICN France, MNHN, SFEPM, ONCFS 2017) et la directive Habitats ; morphologie d'après les fiches <a href="https://inpn.mnhn.fr" target="_blank" rel="noopener">INPN</a> (Arthur &amp; Lemaire 2009) ; FME d'après la clé acoustique de Plecotus/Natagora (méthode Barataud). Critères d'identification, biométrie et écologie mis à jour d'après le carnet de détermination (formation EE 2024, cours S. Puechmaille), la clé de Dietz &amp; von Helversen (2004), le mémo hiver de Nyssen &amp; Cors (2019) et les tableaux d'identification acoustique de M. Barataud (2020–2025). Sources détaillées en bas de chaque fiche. Ne manipulez jamais une chauve-souris sans formation et autorisation.</footer>
 </main>
 <script src="frmap.js"></script>
 <script src="data.js"></script>
@@ -462,7 +478,8 @@ function ecoQuestions(n){
   // questions générées à partir des fiches
   P.forEach(s=>{const others=shuffle(P.filter(o=>o!==s&&o.f.fme!==s.f.fme)).slice(0,3);if(others.length===3){const c=shuffle([s,...others]);qs.push({q:`Quelle est la plage de FME de : ${s.fr} ?`,c:c.map(o=>o.f.fme),a:c.indexOf(s),e:s.f.crit,sp:s})}
     const o2=shuffle(P.filter(o=>o!==s&&o.f.gite!==s.f.gite)).slice(0,3);if(o2.length===3){const c=shuffle([s,...o2]);qs.push({q:`Gîte d'été typique : « ${s.f.gite} » — de quelle espèce s'agit-il ?`,c:c.map(o=>o.fr),a:c.indexOf(s),e:s.f.mn,sp:s})}
-    const o3=shuffle(P.filter(o=>o!==s&&o.f.regime!==s.f.regime)).slice(0,3);if(o3.length===3){const c=shuffle([s,...o3]);qs.push({q:`Quel est le régime alimentaire de : ${s.fr} ?`,c:c.map(o=>o.f.regime),a:c.indexOf(s),e:s.f.chasse,sp:s})}});
+    const o3=shuffle(P.filter(o=>o!==s&&o.f.grp!==s.f.grp&&o.f.enhiver&&o.f.enhiver!==s.f.enhiver)).slice(0,3);if(s.f.enhiver&&o3.length===3){const c=shuffle([s,...o3]);qs.push({q:`En hiver : « ${s.f.enhiver} » — de quelle espèce s'agit-il ?`,c:c.map(o=>o.fr),a:c.indexOf(s),e:s.f.hiver,sp:s})}
+    const o4=shuffle(P.filter(o=>o!==s&&o.f.grp!==s.f.grp&&o.f.idc&&o.f.idc.length)).slice(0,3);const k3=(s.f.idc||[]).filter(x=>x[0]===3&&x[1]!=='ACOUST.');if(k3.length&&o4.length===3){const c=shuffle([s,...o4]);qs.push({q:`Critère décisif : « ${pick(k3)[2]} » — de quelle espèce s'agit-il ?`,c:c.map(o=>o.fr),a:c.indexOf(s),e:(s.f.cfx||[]).map(x=>x[0]+' : '+x[1]).join(' · '),sp:s})}});
   return shuffle(qs).slice(0,n);
 }
 function start(mode){
@@ -532,19 +549,23 @@ function renderFiches(){const q=norm($('#f-q').value),g=$('#f-g').value,l=$('#f-
 function renderFiche(i){const s=SP[i];if(!s){location.hash='#fiches';return}const F=s.f;const st=STATS[s.sci];
   $('#fiche').innerHTML=`<a href="#fiches" class="note">‹ Toutes les fiches</a><div class="fhead" style="margin-top:12px"><div class="gal" id="gal"></div>
   <div><span class="gpill"><i style="background:${GC[F.grp]}"></i>${esc(F.grp)} · ${LV[s.lvl]}</span><span class="lr ${esc((F.lr||"").replace(/\W.*$/,"")||"non")}" title="Liste rouge France 2017">LR ${esc(F.lr||"—")}</span><h1>${esc(s.fr)}</h1><p class="la">${esc(s.sci)}</p>
-  <dl class="facts"><dt>Morphologie</dt><dd>${esc(F.t)}<span class="verif ${F.ver&&F.ver.morpho?"":"no"}">${F.ver&&F.ver.morpho?"vérifié INPN":"indicatif"}</span></dd><dt>Statut</dt><dd>${esc(F.st)}</dd><dt>Sons</dt><dd>${s.recs.length} enregistrement${s.recs.length>1?'s':''}</dd>${st?`<dt>Vos réponses</dt><dd>${st[1]} / ${st[0]} justes</dd>`:''}</dl>
+  <dl class="facts"><dt>Morphologie</dt><dd>${esc(F.t)}<span class="verif">sources de cours</span></dd><dt>Statut</dt><dd>${esc(F.st)}</dd><dt>Sons</dt><dd>${s.recs.length} enregistrement${s.recs.length>1?'s':''}</dd>${st?`<dt>Vos réponses</dt><dd>${st[1]} / ${st[0]} justes</dd>`:''}</dl>
   <div class="links">${s.tx?`<a class="btn" href="https://www.inaturalist.org/taxa/${s.tx}" target="_blank" rel="noopener">iNaturalist</a>`:''}<a class="btn" href="https://xeno-canto.org/explore?query=${encodeURIComponent(s.sci)}" target="_blank" rel="noopener">Xeno-canto</a><a class="btn" href="https://inpn.mnhn.fr/espece/recherche?query=${encodeURIComponent(s.sci)}" target="_blank" rel="noopener">INPN</a></div></div></div>
+  ${F.idc&&F.idc.length?`<div class="idf"><h2>Identification</h2><div class="idgrid"><div><h3>Ce qui signe l'espèce</h3><ul class="crit">${F.idc.map(([n,t,x])=>`<li><span class="stars" title="${n===3?'Critère décisif':n===2?'Critère fort, à combiner':'Critère indicatif'}">${'★'.repeat(n)}${'☆'.repeat(3-n)}</span><span class="tg ${t==='VUE'?'tv':t==='EN MAIN'?'tm':t==='ACOUST.'?'ta':'te'}">${esc(t)}</span><span>${esc(x)}</span></li>`).join('')}</ul>${F.tip?`<p class="tip"><b>Astuce de terrain : </b>${esc(F.tip)}</p>`:''}</div>
+   <div><h3>À ne pas confondre avec</h3><ul class="cfx">${F.cfx.map(([a,b])=>{const o=SP.find(z=>norm(z.fr)===norm(a));return `<li>${o?`<a href="#fiche-${o.i}">${esc(a)}</a>`:`<b>${esc(a)}</b>`}<span>☐ ${esc(b)}</span></li>`}).join('')}</ul>
+   ${F.enhiver?`<p class="note"><b>En hiver :</b> ${esc(F.enhiver)}</p>`:''}${F.ab_dietz?`<p class="note"><b>Avant-bras (Dietz &amp; von Helversen 2004) :</b> ${esc(F.ab_dietz)} mm</p>`:''}</div></div>
+   <p class="note legend-id"><span class="tg tv">VUE</span> visible sans toucher l'animal · <span class="tg tm">EN MAIN</span> capture autorisée ou cadavre · <span class="tg ta">ACOUST.</span> au détecteur · ★★★ critère décisif</p></div>`:''}
   <div class="acou"><h2><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6c4 0 5 12 9 12h9"/></svg>Carte acoustique</h2>
-   <div class="kpi"><div><small>Type de signal</small><b>${esc(F.type)}</b></div><div><small>FME (référence)</small><b>${esc(F.fme)}</b></div>${s.recs.filter(r=>r.ok).length?`<div><small>FME mesurées ici</small><b>${s.recs.filter(r=>r.ok).map(r=>r.fme).join(' · ')} kHz</b></div>`:''}</div>
+   <div class="kpi"><div><small>Type de signal</small><b>${esc(F.acs||F.type)}</b></div><div><small>FME (référence)</small><b>${esc(F.fme)}</b></div>${s.recs.filter(r=>r.ok).length?`<div><small>FME mesurées ici</small><b>${s.recs.filter(r=>r.ok).map(r=>r.fme).join(' · ')} kHz</b></div>`:''}</div>
    <div><div class="miniscale" id="ms"></div><div style="height:16px"></div></div>
+   ${F.bar&&F.bar.length?`<div class="barat"><small>Valeurs de référence · tableaux Barataud</small><ul>${F.bar.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
    <div class="mn"><small>Pour s'en souvenir</small>${esc(F.mn)}</div>
-   <p style="margin:0">${esc(F.ac)}</p><p style="margin:0"><b>Critères : </b>${esc(F.crit)}</p><p style="margin:0"><b>Confusions : </b>${esc(F.conf)}</p>
+   <p style="margin:0">${esc(F.ac)}</p><p style="margin:0"><b>À l'écoute : </b>${esc(F.crit)}</p><p style="margin:0"><b>Confusions acoustiques : </b>${esc(F.conf)}</p>
    ${s.recs.length?`<div><div class="recs" id="recs">${s.recs.map((r,k)=>`<button class="chip" data-k="${k}" aria-pressed="${k===0}">Son ${k+1}${r.ok?' · '+r.fme+' kHz':''}</button>`).join('')}</div><div style="margin-top:10px" id="fsono-w"></div><p class="note" id="fcred"></p></div>`:'<p class="note">Aucun enregistrement ultrasonore disponible sur Xeno-canto pour cette espèce.</p>'}
   </div>
-  <div class="blocks"><div class="blk"><h3>Habitat</h3><p>${esc(F.hab)}</p></div><div class="blk"><h3>Gîtes d'été</h3><p>${esc(F.gite)}</p></div><div class="blk"><h3>Hiver</h3><p>${esc(F.hiver)}</p></div>
-   <div class="blk"><h3>Chasse</h3><p>${esc(F.chasse)}</p></div><div class="blk"><h3>Régime</h3><p>${esc(F.regime)}</p></div><div class="blk"><h3>Reproduction</h3><p>${esc(F.repro)}</p></div>
-   <div class="blk"><h3>Répartition</h3><p>${esc(F.rep)}</p></div><div class="blk"><h3>Sosies</h3><div class="sos">${s.sos.map(o=>`<a class="mchip" href="#fiche-${o.i}">${o.ph[0]?`<img src="${photo(o)}" alt="">`:''}${esc(o.fr)}</a>`).join('')}</div></div></div>
-  <div class="srcs"><h3>Sources de cette fiche</h3><ol>${(F.src||[]).map(x=>`<li>${x[1]?`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`:esc(x[0])}</li>`).join('')}</ol><p class="note" style="margin:8px 0 0">Statut, FME et morphologie recoupés sur ces sources (décembre 2026). Les textes d'écologie sont des synthèses : en cas de doute, la fiche INPN et l'ouvrage d'Arthur &amp; Lemaire font foi.</p></div>
+  <div class="blocks">${[['Habitat',F.hab],["Gîtes d'été",F.gite],["Gîtes d'hiver",F.hiver],['Chasse & régime',F.chasse],['Déplacements',F.depl],['Reproduction',F.repro],['Menaces',F.men],['À retenir',F.retenir],['En France',F.rep]].filter(b=>b[1]).map(b=>`<div class="blk"><h3>${b[0]}</h3><p>${esc(b[1])}</p></div>`).join('')}
+   <div class="blk"><h3>Sosies</h3><div class="sos">${s.sos.map(o=>`<a class="mchip" href="#fiche-${o.i}">${o.ph[0]?`<img src="${photo(o)}" alt="">`:''}${esc(o.fr)}</a>`).join('')}</div></div></div>
+  <div class="srcs"><h3>Sources de cette fiche</h3><ol>${(F.src||[]).map(x=>`<li>${x[1]?`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`:esc(x[0])}</li>`).join('')}</ol><p class="note" style="margin:8px 0 0">Fiche mise à jour en décembre 2026 d'après vos documents de cours (carnet de détermination, tableaux Barataud, clé de Dietz &amp; von Helversen, mémo Nyssen &amp; Cors), recoupés avec la Liste rouge 2017 et l'INPN. En cas de doute, les ouvrages de référence (Arthur &amp; Lemaire, Barataud) font foi.</p></div>
   <div class="sect"><h2>Observations en France <small>iNaturalist</small></h2><div class="mapbox"><div id="map"></div><div class="legend"><span><b style="background:#ecdcae"></b>1 obs.</span><span><b style="background:#d9b46a"></b>2–4</span><span><b style="background:#d29a52"></b>5–19</span><span><b style="background:#7a3f22"></b>20 et +</span><span id="mapmsg"></span></div></div><p class="note">Les chauves-souris sont peu observées sur iNaturalist : la carte est très incomplète, fiez-vous au texte de répartition.</p></div>`;
   let k=0;const gal=()=>{const p=s.ph[k];$('#gal').innerHTML=p?`<img src="photos/${p.f}" alt="${esc(s.fr)}"><div class="cap">${esc(p.attr||'')} · <a href="https://www.inaturalist.org/photos/${p.pid}" target="_blank" rel="noopener">iNaturalist</a></div>${s.ph.length>1?'<button class="nav prev">‹</button><button class="nav next">›</button>':''}`:'<p class="note" style="padding:20px">Pas de photo disponible.</p>';const pv=$('#gal .prev');if(pv){pv.onclick=()=>{k=(k+s.ph.length-1)%s.ph.length;gal()};$('#gal .next').onclick=()=>{k=(k+1)%s.ph.length;gal()}}};gal();
   const ms=$('#ms');const sx=v=>v/120*100;ms.innerHTML=`<div class="bd" style="left:${sx(F.band[0])}%;width:${sx(F.band[1]-F.band[0])}%;background:${GC[F.grp]}"></div>`+[0,20,40,60,80,100,120].map(v=>`<span class="tk" style="left:${sx(v)}%">${v}</span>`).join('');
