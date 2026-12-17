@@ -306,6 +306,25 @@ ul.cfx li a,ul.cfx li b{font-weight:800;color:var(--fg)}ul.cfx li span{color:var
 .barat{background:#121b21;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .barat small{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:4px}
 .barat ul{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:.88rem}
+.seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:16px;gap:2px}
+.seg a{padding:7px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.88rem;color:var(--mute)}
+.seg a[aria-current]{background:#e3a65e;color:#1a130b}
+.lead{font-size:1.05rem;max-width:760px}
+.cycle{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--sh)}
+.cyc-scroll{overflow-x:auto}.cycle svg{display:block;min-width:640px;width:100%;height:auto}
+.cycle svg text{font-size:11px;fill:var(--mute);font-family:var(--fb)}.cycle .pn{fill:var(--fg);font-weight:700;font-size:12px}
+.cycle .mo{cursor:pointer}.cycle .mo:hover rect{fill:rgba(255,255,255,.04)}
+.mpick{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.mpick .chip{padding:4px 10px;font-size:.8rem}
+.mpick .chip[aria-pressed="true"]{background:#f2c27e;border-color:#f2c27e;color:#1a130b}
+.mtxt{margin-top:12px;display:grid;gap:8px}.mtxt>b{font-family:var(--fd);font-size:1.2rem}
+.mrow{display:grid;grid-template-columns:12px 1fr;gap:10px}.mrow i{width:12px;height:12px;border-radius:50%;margin-top:5px}.mrow p{margin:2px 0 0;color:var(--mute);font-size:.93rem}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.vgrid.two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.vcard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--vc);border-radius:16px;padding:14px 16px;box-shadow:var(--sh)}
+.vcard small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--vc)}
+.vcard b{display:block;font-family:var(--fd);font-weight:600;font-size:1.12rem;margin:2px 0 4px}.vcard p{margin:0 0 8px;font-size:.93rem}
+.vlist{display:grid;gap:10px}.vrow{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.vrow>div:first-child b{display:block;font-family:var(--fd);font-weight:600}.vrow>div:first-child span{font-size:.86rem;color:var(--mute)}
+@media (max-width:600px){.vrow{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -328,6 +347,7 @@ ul.cfx li a,ul.cfx li b{font-weight:800;color:var(--fg)}ul.cfx li span{color:var
   <div class="sect"><h2>Apprendre</h2><div class="tiles">
     <a class="tile" href="#echelle"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V4M4 16h6M4 11h11M4 6h15"/></svg></span><span><b>Échelle des fréquences</b><span>Qui crie où, de 10 à 116 kHz</span></span></a>
     <a class="tile" href="#fiches"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>Fiches espèces</b><span id="tile-n"></span></span></a>
+    <a class="tile" href="#vie"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg></span><span><b>Vie des chauves-souris</b><span>Cycle de l’année, gîtes, chasse, petits</span></span></a>
     <a class="tile" href="#echelle-types"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6c4 0 5 12 9 12h9"/></svg></span><span><b>Types de signaux</b><span>FC, FM, FM-QFC, QFC</span></span></a>
   </div></div>
   <div class="sect"><h2>Hors connexion</h2><div class="offl"><span id="off-t"></span><div class="prog"><div id="off-bar"></div></div><button class="btn" id="off-btn" type="button">Tout télécharger</button></div></div>
@@ -336,9 +356,10 @@ ul.cfx li a,ul.cfx li b{font-weight:800;color:var(--fg)}ul.cfx li span{color:var
   <div class="ptop"><button class="btn" id="quit" type="button">‹ Quitter</button><h1 id="p-title"></h1><span class="pill" id="p-count"></span><span class="pill">Score <b id="p-score">0</b></span></div>
   <div class="card"><div class="bar"><div id="p-bar"></div></div><div class="pad" id="p-body"></div></div>
 </section>
-<section id="v-fiches" hidden><div class="sect" style="margin-top:0"><h2>Fiches espèces <small id="f-n"></small></h2>
+<section id="v-fiches" hidden><div class="sect" style="margin-top:0"><div class="seg"><a href="#fiches" aria-current="page">Espèces</a><a href="#vie">Vie des chauves-souris</a></div><h2>Fiches espèces <small id="f-n"></small></h2>
   <div class="fbar"><input id="f-q" type="search" placeholder="Nom français ou scientifique…"><select id="f-g"><option value="">Tous les groupes</option></select><select id="f-l"><option value="">Tous les niveaux</option><option value="1">Débutant</option><option value="2">Intermédiaire</option><option value="3">Confirmé</option></select></div>
   <div class="grid" id="f-grid"></div></div></section>
+<section id="v-vie" hidden><div id="vie"></div></section>
 <section id="v-fiche" hidden><div id="fiche"></div></section>
 <section id="v-echelle" hidden><div id="echelle"></div></section>
 <section id="v-progres" hidden><div id="progres"></div></section>
@@ -447,11 +468,11 @@ const TYPES=['FC','FM','FM-QFC','QFC'];
 const typeSet=s=>{const t=s.f.type;const out=new Set();if(/^FC/.test(t))out.add('FC');if(/QFC/.test(t)&&!/FM-QFC/.test(t.replace(/QFC \/ FM-QFC|FM-QFC \/ QFC/,'')))out.add('QFC');if(/FM-QFC/.test(t))out.add('FM-QFC');if(/QFC \//.test(t)||/\/ QFC/.test(t)){out.add('QFC')}if(/^FM( |$)|^FM \(/.test(t)||t==='FM')out.add('FM');if(!out.size)out.add('FM');return out};
 const GAMES=[
  {id:'sono',n:'Quel est ce sonogramme ?',d:'Un sonogramme et son son ralenti ×10 : quatre espèces proches, une seule est la bonne.',k:'Identification',ic:'<path d="M3 24c5 0 6-16 10-16s4 10 7 10 5-6 9-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
- {id:'fme',n:'Mesure la FME',d:'Touchez la fréquence du maximum d’énergie. Plus vous êtes près, plus vous marquez de points.',k:'Précision',ic:'<circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M16 1v6M16 25v6M1 16h6M25 16h6" stroke="currentColor" stroke-width="2.4"/>'},
+ {id:'ecosp',n:'Écologie des espèces',d:'Gîtes d’été et d’hiver, types d’abris, périodes, chasse, reproduction, déplacements : des questions générales et précises, espèce par espèce.',k:'Écologie',ic:'<path d="M6 26C6 14 14 6 27 5c0 13-8 21-21 21z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 26 19 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
  {id:'type',n:'Type de signal',d:'FC, FM, FM-QFC ou QFC ? Apprenez à lire la forme des cris.',k:'Les bases',ic:'<path d="M4 9h8M4 16c6 0 6 7 12 7M18 9c4 0 4 8 10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
  {id:'groupe',n:'Groupe acoustique',d:'Rhinolophes, pipistrelles, sérotules, murins… Classez le sonogramme dans son groupe.',k:'Tri rapide',ic:'<rect x="3" y="3" width="11" height="11" rx="3" fill="currentColor"/><rect x="18" y="3" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3" y="18" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="18" y="18" width="11" height="11" rx="3" fill="currentColor" opacity=".5"/>'},
  {id:'sosies',n:'Duel de sosies',d:'Deux espèces qui se ressemblent sur le sonogramme. Tranchez !',k:'Confusions',ic:'<circle cx="12" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="21" cy="16" r="8" fill="currentColor" opacity=".55"/>'},
- {id:'eco',n:'Quiz écologie',d:'Gîtes, hibernation, régime, reproduction, protection, acoustique : des questions pour tout réviser.',k:'Culture chiro',ic:'<path d="M16 4c-6 6-9 10-9 15a9 9 0 0 0 18 0c0-5-3-9-9-15z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 14v12" stroke="currentColor" stroke-width="2.4"/>'}
+ {id:'ident',n:'Quiz identification',d:'Critères à vue, en main, en hibernation et au détecteur : retrouvez l’espèce à partir de ses caractères.',k:'Identification',ic:'<circle cx="13" cy="13" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m19.5 19.5 8 8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>'},
 ];
 const pool=()=>SP.filter(s=>s.lvl<=S.level&&s.recs.length);
 let Q=null;
@@ -473,20 +494,112 @@ function renderJouer(){
 }
 function recList(P,n,filter){const by={};P.forEach(s=>{const rs=shuffle(s.recs.filter(filter||(()=>true)));if(rs.length)by[s.i]=rs});const ids=shuffle(Object.keys(by));const out=[];let r=0;
   while(out.length<n){let add=false;for(const i of ids){if(out.length>=n)break;if(by[i][r]){out.push(by[i][r]);add=true}}if(!add)break;r++}return out}
-function ecoQuestions(n){
-  const P=SP.filter(s=>s.lvl<=S.level);const qs=D.quiz.map(q=>({q:q[0],c:q[1],a:q[2],e:q[3]}));
-  // questions générées à partir des fiches
-  P.forEach(s=>{const others=shuffle(P.filter(o=>o!==s&&o.f.fme!==s.f.fme)).slice(0,3);if(others.length===3){const c=shuffle([s,...others]);qs.push({q:`Quelle est la plage de FME de : ${s.fr} ?`,c:c.map(o=>o.f.fme),a:c.indexOf(s),e:s.f.crit,sp:s})}
-    const o2=shuffle(P.filter(o=>o!==s&&o.f.gite!==s.f.gite)).slice(0,3);if(o2.length===3){const c=shuffle([s,...o2]);qs.push({q:`Gîte d'été typique : « ${s.f.gite} » — de quelle espèce s'agit-il ?`,c:c.map(o=>o.fr),a:c.indexOf(s),e:s.f.mn,sp:s})}
-    const o3=shuffle(P.filter(o=>o!==s&&o.f.grp!==s.f.grp&&o.f.enhiver&&o.f.enhiver!==s.f.enhiver)).slice(0,3);if(s.f.enhiver&&o3.length===3){const c=shuffle([s,...o3]);qs.push({q:`En hiver : « ${s.f.enhiver} » — de quelle espèce s'agit-il ?`,c:c.map(o=>o.fr),a:c.indexOf(s),e:s.f.hiver,sp:s})}
-    const o4=shuffle(P.filter(o=>o!==s&&o.f.grp!==s.f.grp&&o.f.idc&&o.f.idc.length)).slice(0,3);const k3=(s.f.idc||[]).filter(x=>x[0]===3&&x[1]!=='ACOUST.');if(k3.length&&o4.length===3){const c=shuffle([s,...o4]);qs.push({q:`Critère décisif : « ${pick(k3)[2]} » — de quelle espèce s'agit-il ?`,c:c.map(o=>o.fr),a:c.indexOf(s),e:(s.f.cfx||[]).map(x=>x[0]+' : '+x[1]).join(' · '),sp:s})}});
-  return shuffle(qs).slice(0,n);
-}
+/* ---------- quiz : écologie des espèces & identification ---------- */
+const CODES={Rfer:'Rhinolophus ferrumequinum',Rhip:'Rhinolophus hipposideros',Reur:'Rhinolophus euryale',Rmeh:'Rhinolophus mehelyi',Mmyo:'Myotis myotis',Mbly:'Myotis blythii',Mdau:'Myotis daubentonii',Mcap:'Myotis capaccinii',Mdas:'Myotis dasycneme',Mema:'Myotis emarginatus',Mbec:'Myotis bechsteinii',Mnat:'Myotis nattereri',Mesc:'Myotis escalerai',Mcry:'Myotis crypticus',Mmys:'Myotis mystacinus',Mbra:'Myotis brandtii',Mal:'Myotis alcathoe',Ppip:'Pipistrellus pipistrellus',Ppyg:'Pipistrellus pygmaeus',Pnat:'Pipistrellus nathusii',Pkuh:'Pipistrellus kuhlii',Hsav:'Hypsugo savii',Bbar:'Barbastella barbastellus',Paur:'Plecotus auritus',Paus:'Plecotus austriacus',Pmac:'Plecotus macrobullaris',Eser:'Eptesicus serotinus',Enil:'Eptesicus nilssonii',Vmur:'Vespertilio murinus',Nnoc:'Nyctalus noctula',Nlei:'Nyctalus leisleri',Nlas:'Nyctalus lasiopterus',Msch:'Miniopterus schreibersii',Tten:'Tadarida teniotis'};
+const GITES=[
+ ['Arboricole','Trous de pics, fentes, écorces décollées','Mdau Mnat Mcry Mal Mbec Nlas Nnoc Nlei Pnat Bbar Paur Mbra'],
+ ['Rupestre','Fissures de falaises','Tten Hsav Pmac Mcry'],
+ ['Cavernicole','Grottes, mines, carrières','Msch Reur Mmyo Mbly Mesc Mcap'],
+ ['Bâtiment','Combles, greniers, charpentes, disjointements','Eser Enil Ppip Pkuh Mema Mmyo Rfer Rhip Paus Mdas Mmys']];
+const MILIEUX=[
+ ['Espaces ouverts et agricoles','Sérotine commune, pipistrelles, noctules, Molosse de Cestoni','Eser Ppip Pkuh Pnat Ppyg Nnoc Nlei Nlas Tten'],
+ ['Rivières et plans d’eau','Murins de Capaccini, de Daubenton et des marais','Mcap Mdau Mdas'],
+ ['Forêts et espaces boisés','La plupart des espèces',''],
+ ['Milieu urbain','Pipistrelle de Kuhl, Sérotine de Nilsson, Minioptère de Schreibers','Pkuh Enil Msch']];
+const spByCode=c=>SP.find(s=>s.sci===CODES[c]);
+function giteType(s){const t=GITES.filter(g=>g[2].split(' ').some(c=>CODES[c]===s.sci));return t.length===1?t[0][0]:null}
+const firstS=t=>{t=(t||'').trim();const m=t.match(/^(.{25,190}?[.;!?])(\s|$)/);return (m?m[1]:t.slice(0,180)).replace(/[.;]$/,'')};
+function mask(t,s){let o=t||'';[s.fr,s.sci,s.sci.split(' ')[1]].forEach(n=>{if(n)o=o.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'cette espèce')});return o}
+function poolQ(){return SP.filter(s=>s.lvl<=S.level)}
+const toks=t=>new Set(norm(t).split(' ').filter(w=>w.length>3));
+function distinct(a,b){const A=toks(a),B=toks(b);if(!A.size||!B.size)return false;let i=0;A.forEach(w=>{if(B.has(w))i++});return i/Math.min(A.size,B.size)<0.34}
+function otherSp(P,s,n,test){return shuffle(P.filter(o=>o!==s&&o.f.grp!==s.f.grp&&test(o))).slice(0,n)}
+function qWhich(P,s,label,txt,field,e){if(!txt||firstS(txt).length<30)return null;const o=otherSp(P,s,3,x=>x.f[field]&&distinct(firstS(x.f[field]),firstS(txt)));if(o.length<3)return null;const c=shuffle([s,...o]);
+  return {q:`${label} : « ${mask(firstS(txt),s)} » — de quelle espèce s'agit-il ?`,c:c.map(x=>x.fr),a:c.indexOf(s),e:e||mask(txt,s),sp:s}}
+function qReverse(P,s,q,field,lab){if(!s.f[field])return null;const o=[];shuffle(P.filter(x=>x!==s&&x.f.grp!==s.f.grp&&x.f[field])).forEach(x=>{if(o.length<3&&distinct(firstS(x.f[field]),firstS(s.f[field]))&&o.every(y=>distinct(firstS(y.f[field]),firstS(x.f[field]))))o.push(x)});if(o.length<3)return null;const c=shuffle([s,...o]);
+  return {q,c:c.map(x=>mask(firstS(x.f[field]),x)),a:c.indexOf(s),e:`${s.fr} — ${lab} : ${s.f[field]}`,sp:s}}
+function staticQ(cats){return D.quiz.filter(q=>cats.includes(q[4])).map(q=>({q:q[0],c:q[1].slice(),a:q[2],e:q[3]}))}
+function shuffleChoices(x){const idx=shuffle(x.c.map((_,k)=>k));return {...x,c:idx.map(k=>x.c[k]),a:idx.indexOf(x.a)}}
+function mix(stat,gen,n){const ns=Math.round(n*.4);const out=shuffle(stat).slice(0,ns).concat(shuffle(gen).slice(0,n-Math.min(ns,stat.length)));return shuffle(out).slice(0,n).map(shuffleChoices)}
+function ecoSpQuestions(n){const P=poolQ();const G=[];
+  P.forEach(s=>{const F=s.f;
+    G.push(qWhich(P,s,"Gîtes d'été",F.gite,'gite'));
+    G.push(qWhich(P,s,"Gîtes d'hiver",F.hiver,'hiver'));
+    G.push(qWhich(P,s,'Chasse & régime',F.chasse,'chasse'));
+    G.push(qWhich(P,s,'Déplacements',F.depl,'depl'));
+    G.push(qReverse(P,s,`Gîtes d'été de : ${s.fr} ?`,'gite',"gîtes d'été"));
+    G.push(qReverse(P,s,`Gîtes d'hiver de : ${s.fr} ?`,'hiver',"gîtes d'hiver"));
+    G.push(qReverse(P,s,`Chasse et régime de : ${s.fr} ?`,'chasse','chasse & régime'));
+    const gt=giteType(s);if(gt)G.push({q:`Dans le tableau des gîtes du cours, dans quelle catégorie est classé·e : ${s.fr} ?`,c:GITES.map(g=>g[0]+' ('+g[1].toLowerCase()+')'),a:GITES.findIndex(g=>g[0]===gt),e:`Tableau des gîtes du cours ISEM. ${F.gite||''}`,sp:s});
+  });
+  return mix(staticQ(['eco']),G.filter(Boolean),n)}
+function idQuestions(n){const P=poolQ();const G=[];
+  P.forEach(s=>{const F=s.f;
+    const vis=(F.idc||[]).filter(x=>x[0]>=2&&x[1]!=='ACOUST.');
+    if(vis.length){const k=pick(vis);const o=otherSp(P,s,3,()=>true);if(o.length===3){const c=shuffle([s,...o]);G.push({q:`${k[1]==='VUE'?'À vue':k[1]==='EN MAIN'?'En main':'Critère'} : « ${mask(k[2],s)} » — de quelle espèce s'agit-il ?`,c:c.map(x=>x.fr),a:c.indexOf(s),e:(F.cfx||[]).map(x=>'Ne pas confondre avec '+x[0]+' : '+x[1]).join(' · ')||k[2],sp:s})}}
+    const ac=(F.idc||[]).filter(x=>x[1]==='ACOUST.');
+    if(ac.length){const k=pick(ac);const o=otherSp(P,s,3,()=>true);if(o.length===3){const c=shuffle([s,...o]);G.push({q:`Au détecteur : « ${mask(k[2],s)} » — de quelle espèce s'agit-il ?`,c:c.map(x=>x.fr),a:c.indexOf(s),e:F.ac||k[2],sp:s})}}
+    if(F.enhiver&&F.enhiver.length>=35){const o=otherSp(P,s,3,x=>x.f.enhiver&&distinct(x.f.enhiver,F.enhiver));if(o.length===3){const c=shuffle([s,...o]);G.push({q:`En hibernation : « ${mask(F.enhiver,s)} » — de quelle espèce s'agit-il ?`,c:c.map(x=>x.fr),a:c.indexOf(s),e:F.hiver||F.enhiver,sp:s})}}
+    const rng=t=>{const m=(t||'').replace(/,/g,'.').match(/(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)/);return m?[+m[1],+m[2]]:null};
+    const r0=rng(F.ab_dietz);if(r0&&!/</.test(F.ab_dietz)){const o=otherSp(P,s,3,x=>{const r=rng(x.f.ab_dietz);return r&&!/</.test(x.f.ab_dietz)&&(r[1]<r0[0]-0.5||r[0]>r0[1]+0.5)});if(o.length===3){const c=shuffle([s,...o]);G.push({q:`Un avant-bras de ${F.ab_dietz} mm (Dietz & von Helversen 2004) correspond à…`,c:c.map(x=>x.fr+' ('+x.f.grp.toLowerCase()+')'),a:c.indexOf(s),e:`${s.fr} : avant-bras ${F.ab_dietz} mm. Les autres propositions appartiennent à d'autres groupes.`,sp:s})}}
+  });
+  return mix(staticQ(['id','ac']),G.filter(Boolean),n)}
+
+/* ---------- Vie des chauves-souris (partie commune aux fiches) ---------- */
+const MOIS=['Janv.','Févr.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
+const PHASES=[
+ {n:'Hibernation',m:[0,1,10,11],c:'#7fb2d6',t:"Gîte frais, humide, stable et à l'abri du gel, souvent souterrain. Le métabolisme tourne au ralenti : chaque réveil coûte une grande partie des réserves de graisse."},
+ {n:'Transit de printemps',m:[2,3],c:'#a8c86a',t:"Sortie d'hibernation : les chauves-souris passent par des sites de transit, reprennent la chasse et reconstituent leurs réserves. Les femelles rejoignent peu à peu leurs colonies."},
+ {n:'Mise bas et élevage',m:[4,5,6],c:'#e3a65e',t:"Les femelles se regroupent en colonies de parturition (« nurseries »), souvent dans des gîtes chauds sous les toits. Mise bas et élevage des jeunes de mai à juillet."},
+ {n:'Envol et sevrage',m:[7],c:'#de90b4',t:"Vers août, les jeunes prennent leur envol et sont sevrés. Les colonies de mise bas se dispersent."},
+ {n:'Swarming et accouplements',m:[7,8,9],c:'#a996d3',t:"De fin d'été à l'automne (août à octobre), regroupements nocturnes devant les cavités : c'est là qu'ont lieu la plupart des accouplements. Les animaux engraissent avant l'hiver."},
+ {n:'Transit d’automne',m:[9,10],c:'#6cc4b9',t:"Retour vers les gîtes d'hiver ; certaines espèces (Pipistrelle de Nathusius, noctules) migrent sur de longues distances."}];
+function chipsFor(codes){return codes.split(' ').filter(Boolean).map(c=>spByCode(c)).filter(Boolean).map(o=>`<a class="mchip" href="#fiche-${o.i}">${o.ph[0]?`<img src="${photo(o)}" alt="">`:''}${esc(o.fr)}</a>`).join('')}
+function renderVie(){
+  const W=800,L=200,cx=(W-L)/12,RH=26,H=PHASES.length*RH+30;
+  const segs=m=>{const a=m.slice().sort((x,y)=>x-y),o=[];a.forEach(x=>{const l=o[o.length-1];if(l&&l[1]===x-1)l[1]=x;else o.push([x,x])});return o};
+  const rows=PHASES.map((p,k)=>`<g class="ph"><text x="${L-10}" y="${k*RH+19}" text-anchor="end" class="pn">${p.n}</text>${segs(p.m).map(([a,b])=>`<rect x="${L+a*cx+2}" y="${k*RH+6}" width="${(b-a+1)*cx-4}" height="18" rx="9" fill="${p.c}"/>`).join('')}</g>`).join('');
+  $('#vie').innerHTML=`<div class="sect" style="margin-top:0"><div class="seg"><a href="#fiches">Espèces</a><a href="#vie" aria-current="page">Vie des chauves-souris</a></div>
+  <h2>La vie des chauves-souris <small>ce que partagent nos 35 espèces</small></h2>
+  <p class="lead">Trouver une chauve-souris, c'est croiser trois informations : <b>son type de gîte</b>, <b>la saison</b> et <b>son terrain de chasse</b>. Une même espèce change souvent de gîte au fil de l'année.</p></div>
+  <div class="sect"><h2>Une année de chauve-souris</h2><div class="cycle"><div class="scale-hint">← Faites glisser →</div><div class="cyc-scroll"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cycle annuel">
+   ${MOIS.map((m,i)=>`<g class="mo" data-m="${i}"><rect x="${L+i*cx}" y="0" width="${cx}" height="${H}" fill="${i%2?'rgba(255,255,255,.025)':'transparent'}"/><text x="${L+i*cx+cx/2}" y="${H-6}" text-anchor="middle">${m}</text></g>`).join('')}
+   ${rows}<rect id="cur-m" x="0" y="0" width="${cx}" height="${H-18}" rx="6" fill="none" stroke="#f2c27e" stroke-width="2"/></svg></div>
+   <div class="mpick">${MOIS.map((m,i)=>`<button class="chip" data-m="${i}">${m}</button>`).join('')}</div><div id="mtxt" class="mtxt"></div></div></div>
+  <div class="sect"><h2>Les quatre sites de l'année</h2><div class="vgrid">
+   ${[['Gîte d’hibernation','Hiver','Frais, humide et stable, à l’abri du gel ; souvent souterrain (grottes, mines, caves).'],['Site de transit','Printemps et automne','Étape entre le gîte d’hiver et le gîte d’été.'],['Gîte de parturition','Été','Les femelles s’y regroupent en colonie pour mettre bas et élever les jeunes ; souvent chaud, sous les toits.'],['Site de swarming','Fin d’été, automne','Regroupements nocturnes devant des cavités, où ont lieu les accouplements.']].map((x,k)=>`<div class="vcard" style="--vc:${['#7fb2d6','#6cc4b9','#e3a65e','#a996d3'][k]}"><small>${x[1]}</small><b>${x[0]}</b><p>${x[2]}</p></div>`).join('')}
+  </div><p class="note">Exemples : le Grand murin passe l’été dans les greniers, puis l’automne et l’hiver sous terre ; la Noctule commune vit dans les arbres (trous de pics) du printemps à l’automne mais peut hiverner en ville.</p></div>
+  <div class="sect"><h2>Les abris (gîtes)</h2><div class="vlist">
+   ${GITES.map(g=>`<div class="vrow"><div><b>${g[0]}</b><span>${g[1]}</span></div><div class="sos">${chipsFor(g[2])}</div></div>`).join('')}
+   <div class="vrow"><div><b>Ouvrages d’art</b><span>Ponts, barrages, tunnels, châteaux d’eau</span></div><div class="note">Espèces variables selon l’ouvrage.</div></div></div>
+   <p class="note">Un même lieu peut cumuler plusieurs fonctions. Les espèces arboricoles strictes (Murin de Bechstein, Grande noctule, Murin d’Alcathoe) changent d’arbre tous les quelques jours : il faut protéger un massif, pas un seul arbre.</p></div>
+  <div class="sect"><h2>La chasse</h2><div class="vgrid two">
+   <div class="vcard" style="--vc:#8fbf86"><small>Comment</small><b>L’écholocation</b><p>Les chauves-souris s’orientent et chassent grâce à leurs cris ultrasonores et à l’écho qui leur revient. À l’approche d’une proie, les cris s’accélèrent jusqu’au « buzz » de capture. En milieu ouvert, les signaux sont longs et plutôt graves ; en milieu encombré, courts et à large bande.</p><a class="btn" href="#echelle-types">Les types de signaux</a></div>
+   <div class="vcard" style="--vc:#e3a65e"><small>Quoi</small><b>Le régime</b><p>Toutes nos espèces sont insectivores au sens large : insectes, araignées et autres arthropodes. Selon la SFEPM, une chauve-souris peut en manger près de la moitié de son poids en une nuit. La Grande noctule capture aussi des passereaux en migration, en altitude.</p></div></div>
+   <div class="vlist" style="margin-top:12px">${MILIEUX.map(m=>`<div class="vrow"><div><b>${m[0]}</b><span>${m[1]}</span></div><div class="sos">${m[2]?chipsFor(m[2]):'<span class="note">Murins, oreillards, Barbastelle, rhinolophes…</span>'}</div></div>`).join('')}</div>
+   <p class="note">Certaines espèces chassent à plus de 1 000 m au-dessus du sol, parfois dans les nuages (Grande noctule, Molosse de Cestoni) : elles y suivent les papillons de nuit migrateurs.</p></div>
+  <div class="sect"><h2>Les petits</h2><div class="vgrid">
+   <div class="vcard" style="--vc:#a996d3"><small>Automne</small><b>Accouplement</b><p>Fin d’été et automne, souvent sur les sites de swarming. Les femelles conservent le sperme : l’ovulation et la fécondation n’ont lieu qu’au printemps (fécondation différée). Chez le Minioptère, c’est l’implantation de l’embryon qui est retardée.</p></div>
+   <div class="vcard" style="--vc:#e3a65e"><small>Mai – juillet</small><b>Mise bas</b><p>En général un seul jeune par femelle et par an, mis au monde dans une nurserie où les femelles se tiennent chaud.</p></div>
+   <div class="vcard" style="--vc:#de90b4"><small>Août</small><b>Envol et sevrage</b><p>Les jeunes volent et deviennent autonomes en quelques semaines. Ils apprennent aussi à « caler » leurs cris : un jeune rhinolophe peut émettre jusqu’à 10 kHz plus bas qu’un adulte pendant environ un mois.</p></div></div>
+   <div class="vgrid two" style="margin-top:12px"><div class="vcard" style="--vc:#7fb2d6"><small>En main · femelles</small><b>Statut reproducteur</b><p><b>M0</b> n’a jamais allaité · <b>M1</b> a déjà allaité · <b>M2</b> allaitante · <b>M3</b> fin d’allaitement (repousse des poils). Une femelle M1 est forcément adulte.</p></div>
+   <div class="vcard" style="--vc:#6cc4b9"><small>En main · âge</small><b>Jeune ou adulte ?</b><p>On éclaire l’aile par en dessous : épiphyses des doigts non soudées (F0), en cours (F1) ou soudées (F2). L’usure des canines affine l’estimation. Dès fin août, certains jeunes ont déjà des articulations soudées.</p></div></div></div>
+  <div class="sect"><h2>Menaces et protection</h2><div class="vgrid">
+   ${[['Gîtes','Rénovation des combles, fermeture des cavités, abattage des vieux arbres à cavités.'],['Éclairage','Les espèces lucifuges (rhinolophes, murins) évitent les zones éclairées et perdent leurs corridors.'],['Éoliennes','Mortalité directe des noctules et pipistrelles migratrices.'],['Pesticides','Moins d’insectes ; les vermifuges du bétail (ivermectines) tuent les insectes des bouses dont dépend le Grand rhinolophe.'],['Corridors','Une trouée de quelques dizaines de mètres dans une haie peut couper le trajet d’un rhinolophe.'],['Dérangement','En hiver, chaque réveil brûle des réserves vitales.']].map(x=>`<div class="vcard" style="--vc:#f08a7a"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div>
+   <p class="note">Toutes les espèces et leurs gîtes sont protégés en France ; capture et manipulation exigent une dérogation préfectorale et une formation encadrée. Une chauve-souris au sol : ne la touchez pas à mains nues, contactez SOS Chauves-souris (SFEPM) ou un centre de soins.</p></div>
+  <div class="sect"><h2>Repères</h2><div class="kpis">
+   <div class="kp"><b>35</b><span>espèces en métropole (SFEPM 2019), + le Murin de Corse décrit en 2023</span></div><div class="kp"><b>4</b><span>familles en France : Rhinolophidés, Vespertilionidés, Minioptéridés, Molossidés</span></div><div class="kp"><b>2e</b><span>ordre de mammifères par le nombre d’espèces, après les rongeurs</span></div><div class="kp"><b>1</b><span>jeune par an en général</span></div></div>
+   <p class="note" style="margin-top:14px">Sources : cours « Chiroptères » ISEM Montpellier (synthèse et notes), carnet de détermination des chiroptères de France, notes du cours d’acoustique, Plan national d’actions Chiroptères 2016-2025.</p></div>`;
+  const setM=m=>{$$('.mpick .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));$('#cur-m').setAttribute('x',L+m*cx);
+    const ps=PHASES.filter(p=>p.m.includes(m));$('#mtxt').innerHTML=`<b>${['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'][m]}</b>`+ps.map(p=>`<div class="mrow"><i style="background:${p.c}"></i><div><b>${p.n}</b><p>${p.t}</p></div></div>`).join('')};
+  $$('.mpick .chip').forEach(b=>b.onclick=()=>setM(+b.dataset.m));$$('.cycle .mo').forEach(g=>g.onclick=()=>setM(+g.dataset.m));setM(new Date().getMonth());window.scrollTo(0,0)}
+
 function start(mode){
   stopAudio();const g=GAMES.find(x=>x.id===mode);const n=+S.len;
   Q={mode,g,pos:0,score:0,att:0,missed:[],ans:false};
   const P=pool();
-  if(mode==='eco')Q.list=ecoQuestions(n);
+  if(mode==='ecosp')Q.list=ecoSpQuestions(n);
+  else if(mode==='ident')Q.list=idQuestions(n);
   else if(mode==='fme')Q.list=recList(P,n,r=>r.ok&&r.fme);
   else if(mode==='sosies'){const pairs=[],seen=new Set();P.forEach(s=>s.sos.forEach(o=>{if(P.includes(o)){const k=[s.sci,o.sci].sort().join();if(!seen.has(k)){seen.add(k);pairs.push([s,o])}}}));
     shuffle(pairs);Q.list=[];const used=new Set();for(let k=0;Q.list.length<n&&k<n*4&&pairs.length;k++){const pr=pairs[k%pairs.length];const s=pick(pr);const r=shuffle(s.recs.filter(x=>!used.has(x.xc)))[0];if(r){used.add(r.xc);Q.list.push(Object.assign({},r,{pair:pr}))}}}
@@ -504,7 +617,7 @@ function fbHTML(r,ok,head,extra=''){const s=r.sp;return `<div class="fb ${ok?'':
   <div class="row"><button class="btn pri" id="next" type="button">Suivant ›</button>${s?`<a class="btn" href="#fiche-${s.i}" id="tofiche">Fiche</a>`:''}</div></div></div>`}
 function render(){
   const r=cur();upd();if(!r){finish();return}const B=$('#p-body');Q.ans=false;
-  if(Q.mode==='eco'){B.innerHTML=`<div class="q">${esc(r.q)}</div><div class="choices">${r.c.map((c,k)=>`<button class="choice" data-k="${k}"><span class="k">${k+1}</span><span>${esc(c)}</span></button>`).join('')}</div><div id="fbk"></div>`;
+  if(Q.mode==='ecosp'||Q.mode==='ident'){B.innerHTML=`<div class="q">${esc(r.q)}</div><div class="choices">${r.c.map((c,k)=>`<button class="choice" data-k="${k}"><span class="k">${k+1}</span><span>${esc(c)}</span></button>`).join('')}</div><div id="fbk"></div>`;
     $$('.choice').forEach(b=>b.onclick=()=>{if(Q.ans)return;Q.ans=true;Q.att++;const k=+b.dataset.k,ok=k===r.a;if(ok)Q.score++;else Q.missed.push(r);if(r.sp)record(r.sp,ok);
       $$('.choice').forEach((x,j)=>{x.disabled=true;if(j===r.a)x.classList.add('ok');else if(j===k)x.classList.add('ko')});
       $('#fbk').innerHTML=`<div class="fb ${ok?'':'ko'} noimg"><div class="tx"><span class="v">${ok?'Bonne réponse !':'Raté'}</span><span class="meta" style="color:var(--fg)">${esc(r.e)}</span><div class="row"><button class="btn pri" id="next">Suivant ›</button>${r.sp?`<a class="btn" href="#fiche-${r.sp.i}" id="tofiche">Fiche</a>`:''}</div></div></div>`;bindNext();upd()});
@@ -563,14 +676,14 @@ function renderFiche(i){const s=SP[i];if(!s){location.hash='#fiches';return}cons
    <p style="margin:0">${esc(F.ac)}</p><p style="margin:0"><b>À l'écoute : </b>${esc(F.crit)}</p><p style="margin:0"><b>Confusions acoustiques : </b>${esc(F.conf)}</p>
    ${s.recs.length?`<div><div class="recs" id="recs">${s.recs.map((r,k)=>`<button class="chip" data-k="${k}" aria-pressed="${k===0}">Son ${k+1}${r.ok?' · '+r.fme+' kHz':''}</button>`).join('')}</div><div style="margin-top:10px" id="fsono-w"></div><p class="note" id="fcred"></p></div>`:'<p class="note">Aucun enregistrement ultrasonore disponible sur Xeno-canto pour cette espèce.</p>'}
   </div>
-  <div class="blocks">${[['Habitat',F.hab],["Gîtes d'été",F.gite],["Gîtes d'hiver",F.hiver],['Chasse & régime',F.chasse],['Déplacements',F.depl],['Reproduction',F.repro],['Menaces',F.men],['À retenir',F.retenir],['En France',F.rep]].filter(b=>b[1]).map(b=>`<div class="blk"><h3>${b[0]}</h3><p>${esc(b[1])}</p></div>`).join('')}
+  <div class="blocks">${[['Habitat',F.hab],["Gîtes d'été",F.gite],["Gîtes d'hiver",F.hiver],['Chasse & régime',F.chasse],['Déplacements',F.depl],['Reproduction',F.repro],['Menaces',F.men],['À retenir',F.retenir]].filter(b=>b[1]).map(b=>`<div class="blk"><h3>${b[0]}</h3><p>${esc(b[1])}</p></div>`).join('')}
    <div class="blk"><h3>Sosies</h3><div class="sos">${s.sos.map(o=>`<a class="mchip" href="#fiche-${o.i}">${o.ph[0]?`<img src="${photo(o)}" alt="">`:''}${esc(o.fr)}</a>`).join('')}</div></div></div>
   <div class="srcs"><h3>Sources de cette fiche</h3><ol>${(F.src||[]).map(x=>`<li>${x[1]?`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`:esc(x[0])}</li>`).join('')}</ol><p class="note" style="margin:8px 0 0">Fiche mise à jour en décembre 2026 d'après vos documents de cours (carnet de détermination, tableaux Barataud, clé de Dietz &amp; von Helversen, mémo Nyssen &amp; Cors), recoupés avec la Liste rouge 2017 et l'INPN. En cas de doute, les ouvrages de référence (Arthur &amp; Lemaire, Barataud) font foi.</p></div>
-  <div class="sect"><h2>Observations en France <small>iNaturalist</small></h2><div class="mapbox"><div id="map"></div><div class="legend"><span><b style="background:#ecdcae"></b>1 obs.</span><span><b style="background:#d9b46a"></b>2–4</span><span><b style="background:#d29a52"></b>5–19</span><span><b style="background:#7a3f22"></b>20 et +</span><span id="mapmsg"></span></div></div><p class="note">Les chauves-souris sont peu observées sur iNaturalist : la carte est très incomplète, fiez-vous au texte de répartition.</p></div>`;
+  <div class="sect"><h2>Répartition en France</h2><div class="mapbox rep"><p style="margin:0 0 10px;font-size:1.02rem">${esc(F.rep||'—')}</p>${(()=>{const u=(F.src||[]).map(x=>x[1]||'').find(x=>/cd_nom\/\d+/.test(x));const cd=u&&u.match(/cd_nom\/(\d+)/)[1];return `<a class="btn pri" href="${cd?`https://inpn.mnhn.fr/espece/cd_nom/${cd}/tab/carte`:`https://inpn.mnhn.fr/espece/recherche?query=${encodeURIComponent(s.sci)}`}" target="_blank" rel="noopener">Carte nationale INPN · maille 10 × 10 km</a>`})()}<p class="note" style="margin:10px 0 0">Carte de synthèse de l'Inventaire national du patrimoine naturel (MNHN), à partir des données validées transmises au SINP (associations, réseaux chiroptères, bureaux d'études).</p></div></div>`;
   let k=0;const gal=()=>{const p=s.ph[k];$('#gal').innerHTML=p?`<img src="photos/${p.f}" alt="${esc(s.fr)}"><div class="cap">${esc(p.attr||'')} · <a href="https://www.inaturalist.org/photos/${p.pid}" target="_blank" rel="noopener">iNaturalist</a></div>${s.ph.length>1?'<button class="nav prev">‹</button><button class="nav next">›</button>':''}`:'<p class="note" style="padding:20px">Pas de photo disponible.</p>';const pv=$('#gal .prev');if(pv){pv.onclick=()=>{k=(k+s.ph.length-1)%s.ph.length;gal()};$('#gal .next').onclick=()=>{k=(k+1)%s.ph.length;gal()}}};gal();
   const ms=$('#ms');const sx=v=>v/120*100;ms.innerHTML=`<div class="bd" style="left:${sx(F.band[0])}%;width:${sx(F.band[1]-F.band[0])}%;background:${GC[F.grp]}"></div>`+[0,20,40,60,80,100,120].map(v=>`<span class="tk" style="left:${sx(v)}%">${v}</span>`).join('');
   if(s.recs.length){const show=k=>{$('#fsono-w').innerHTML=sonoHTML('fs',{zoom:4});mountSono('fs',s.recs[k]);$('#fcred').innerHTML=credit(s.recs[k])};show(0);$$('#recs .chip').forEach(b=>b.onclick=()=>{stopAudio();$$('#recs .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));show(+b.dataset.k)})}
-  drawMap(s);window.scrollTo(0,0)}
+  window.scrollTo(0,0)}
 function drawMap(s){if(!window.FRMAP)return;const land=FRMAP.regions.map(r=>r[2]).join('');const c=n=>n>=20?'#7a3f22':n>=5?'#d29a52':n>=2?'#d9b46a':'#ecdcae';
   $('#map').innerHTML=`<svg viewBox="15 92 690 662"><defs><clipPath id="cl"><path d="${land}"/></clipPath></defs><path d="${land}" class="land"/><g clip-path="url(#cl)">${(s.grid||[]).map(([x,y,n])=>`<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="${c(n)}"/>`).join('')}</g><g class="dep">${FRMAP.departements.map(d=>`<path d="${d[2]}"/>`).join('')}</g><g class="reg">${FRMAP.regions.map(r=>`<path d="${r[2]}"/>`).join('')}</g></svg>`;
   $('#mapmsg').textContent=s.nfr?s.nfr.toLocaleString('fr-FR')+' observations iNaturalist en France':'Aucune observation iNaturalist en France.'}
@@ -610,11 +723,12 @@ $('#off-btn').onclick=async()=>{const b=$('#off-btn');b.disabled=true;try{if(nav
   const w=async()=>{while(todo.length){const f=todo.shift();const u=new URL(f,location.href);try{const r=await fetch(u,{cache:'no-store'});if(r.ok){await c.put(u.pathname,r);done++}}catch(e){}$('#off-bar').style.width=done/D.files.length*100+'%';b.textContent=Math.round(done/D.files.length*100)+' %'}};
   await Promise.all([w(),w(),w(),w()]);b.textContent='Tout télécharger';offlineStatus()};
 /* ---------- navigation ---------- */
-function show(v){['jouer','partie','fiches','fiche','echelle','progres'].forEach(x=>$('#v-'+x).hidden=x!==v);const nav=v==='partie'?'jouer':v==='fiche'?'fiches':v;$$('nav.tabs a').forEach(a=>a.dataset.v===nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function show(v){['jouer','partie','fiches','fiche','vie','echelle','progres'].forEach(x=>$('#v-'+x).hidden=x!==v);const nav=v==='partie'?'jouer':(v==='fiche'||v==='vie')?'fiches':v;$$('nav.tabs a').forEach(a=>a.dataset.v===nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 function route(){const h=location.hash.slice(1)||'jouer';if(h!=='partie'){stopAudio();if(Q&&!Q.keep)Q=null}
   if(h.startsWith('fiche-')){show('fiche');renderFiche(+h.slice(6));return}
   if(h==='partie'){if(!Q){location.hash='#jouer';return}Q.keep=false;show('partie');return}
   if(h==='fiches'){show('fiches');renderFiches();return}
+  if(h==='vie'){show('vie');renderVie();return}
   if(h==='echelle'||h==='echelle-types'){show('echelle');renderEchelle();return}
   if(h==='progres'){show('progres');renderProgres();return}
   show('jouer');renderJouer()}

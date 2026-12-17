@@ -1,4 +1,4 @@
-const SHELL='chirosono-shell-v6',MEDIA='chirosono-media',FONTS='chirosono-polices';
+const SHELL='chirosono-shell-v7',MEDIA='chirosono-media',FONTS='chirosono-polices';
 const FILES=['./','index.html','data.js','frmap.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/favicon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('chirosono-shell-')&&x!==SHELL).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
