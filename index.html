@@ -325,6 +325,10 @@ ul.cfx li a,ul.cfx li b{font-weight:800;color:var(--fg)}ul.cfx li span{color:var
 .vlist{display:grid;gap:10px}.vrow{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .vrow>div:first-child b{display:block;font-family:var(--fd);font-weight:600}.vrow>div:first-child span{font-size:.86rem;color:var(--mute)}
 @media (max-width:600px){.vrow{grid-template-columns:1fr}}
+.enq-steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.enq-steps span{font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--card2);color:var(--mute);border:1px solid var(--line)}
+.enq-steps span.on{background:#e3a65e;color:#1a130b;border-color:#e3a65e}.enq-steps span.done{background:#1c2e24;color:#8fbf86;border-color:#2f4a38}
+#enq-log{display:grid;gap:6px;margin-top:12px}.enq-fb{display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:.92rem;padding:8px 12px;border-radius:10px;background:var(--okbg)}.enq-fb.ko{background:var(--badbg)}.enq-fb>b{color:var(--ok)}.enq-fb.ko>b{color:var(--bad)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -363,7 +367,7 @@ ul.cfx li a,ul.cfx li b{font-weight:800;color:var(--fg)}ul.cfx li span{color:var
 <section id="v-fiche" hidden><div id="fiche"></div></section>
 <section id="v-echelle" hidden><div id="echelle"></div></section>
 <section id="v-progres" hidden><div id="progres"></div></section>
-<footer>Sons : <a href="https://xeno-canto.org" target="_blank" rel="noopener">xeno-canto.org</a>, extraits de 1,5 s rejoués en expansion de temps ×10 (auteurs et licences cités avec chaque son). FME mesurées automatiquement sur ces extraits : ordre de grandeur, pas une détermination. Photos et cartes : <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a> (licences Creative Commons). Fiches : statuts d'après la Liste rouge des mammifères de France (UICN France, MNHN, SFEPM, ONCFS 2017) et la directive Habitats ; morphologie d'après les fiches <a href="https://inpn.mnhn.fr" target="_blank" rel="noopener">INPN</a> (Arthur &amp; Lemaire 2009) ; FME d'après la clé acoustique de Plecotus/Natagora (méthode Barataud). Critères d'identification, biométrie et écologie mis à jour d'après le carnet de détermination (formation EE 2024, cours S. Puechmaille), la clé de Dietz &amp; von Helversen (2004), le mémo hiver de Nyssen &amp; Cors (2019) et les tableaux d'identification acoustique de M. Barataud (2020–2025). Sources détaillées en bas de chaque fiche. Ne manipulez jamais une chauve-souris sans formation et autorisation.</footer>
+<footer>Sons : <a href="https://xeno-canto.org" target="_blank" rel="noopener">xeno-canto.org</a>, extraits de 1,5 s rejoués en expansion de temps ×10 (auteurs et licences cités avec chaque son). FME mesurées automatiquement sur ces extraits : ordre de grandeur, pas une détermination. Photos : <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a> (licences Creative Commons). Fiches : statuts d'après la Liste rouge des mammifères de France (UICN France, MNHN, SFEPM, ONCFS 2017) et la directive Habitats ; morphologie d'après les fiches <a href="https://inpn.mnhn.fr" target="_blank" rel="noopener">INPN</a> (Arthur &amp; Lemaire 2009) ; FME d'après la clé acoustique de Plecotus/Natagora (méthode Barataud). Critères d'identification, biométrie et écologie mis à jour d'après le carnet de détermination (formation EE 2024, cours S. Puechmaille), la clé de Dietz &amp; von Helversen (2004), le mémo hiver de Nyssen &amp; Cors (2019) et les tableaux d'identification acoustique de M. Barataud (2020–2025). Sources détaillées en bas de chaque fiche. Ne manipulez jamais une chauve-souris sans formation et autorisation.</footer>
 </main>
 <script src="frmap.js"></script>
 <script src="data.js"></script>
@@ -468,6 +472,7 @@ const TYPES=['FC','FM','FM-QFC','QFC'];
 const typeSet=s=>{const t=s.f.type;const out=new Set();if(/^FC/.test(t))out.add('FC');if(/QFC/.test(t)&&!/FM-QFC/.test(t.replace(/QFC \/ FM-QFC|FM-QFC \/ QFC/,'')))out.add('QFC');if(/FM-QFC/.test(t))out.add('FM-QFC');if(/QFC \//.test(t)||/\/ QFC/.test(t)){out.add('QFC')}if(/^FM( |$)|^FM \(/.test(t)||t==='FM')out.add('FM');if(!out.size)out.add('FM');return out};
 const GAMES=[
  {id:'sono',n:'Quel est ce sonogramme ?',d:'Un sonogramme et son son ralenti ×10 : quatre espèces proches, une seule est la bonne.',k:'Identification',ic:'<path d="M3 24c5 0 6-16 10-16s4 10 7 10 5-6 9-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
+ {id:'enquete',n:'Enquête acoustique',d:'Résolvez un vrai enregistrement pas à pas comme avec la clé de Barataud : forme, mesure de la FME, groupe, puis conclusion — « indéterminable » est accepté quand c’est la vérité.',k:'Méthode',ic:'<path d="M5 25 12 14l5 6 5-10 5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/>'},
  {id:'ecosp',n:'Écologie des espèces',d:'Gîtes d’été et d’hiver, types d’abris, périodes, chasse, reproduction, déplacements : des questions générales et précises, espèce par espèce.',k:'Écologie',ic:'<path d="M6 26C6 14 14 6 27 5c0 13-8 21-21 21z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 26 19 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
  {id:'type',n:'Type de signal',d:'FC, FM, FM-QFC ou QFC ? Apprenez à lire la forme des cris.',k:'Les bases',ic:'<path d="M4 9h8M4 16c6 0 6 7 12 7M18 9c4 0 4 8 10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
  {id:'groupe',n:'Groupe acoustique',d:'Rhinolophes, pipistrelles, sérotules, murins… Classez le sonogramme dans son groupe.',k:'Tri rapide',ic:'<rect x="3" y="3" width="11" height="11" rx="3" fill="currentColor"/><rect x="18" y="3" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3" y="18" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="18" y="18" width="11" height="11" rx="3" fill="currentColor" opacity=".5"/>'},
@@ -600,7 +605,7 @@ function start(mode){
   const P=pool();
   if(mode==='ecosp')Q.list=ecoSpQuestions(n);
   else if(mode==='ident')Q.list=idQuestions(n);
-  else if(mode==='fme')Q.list=recList(P,n,r=>r.ok&&r.fme);
+  else if(mode==='enquete')Q.list=recList(P,n,r=>r.ok&&r.fme);
   else if(mode==='sosies'){const pairs=[],seen=new Set();P.forEach(s=>s.sos.forEach(o=>{if(P.includes(o)){const k=[s.sci,o.sci].sort().join();if(!seen.has(k)){seen.add(k);pairs.push([s,o])}}}));
     shuffle(pairs);Q.list=[];const used=new Set();for(let k=0;Q.list.length<n&&k<n*4&&pairs.length;k++){const pr=pairs[k%pairs.length];const s=pick(pr);const r=shuffle(s.recs.filter(x=>!used.has(x.xc)))[0];if(r){used.add(r.xc);Q.list.push(Object.assign({},r,{pair:pr}))}}}
   else Q.list=recList(P,n);
@@ -622,6 +627,7 @@ function render(){
       $$('.choice').forEach((x,j)=>{x.disabled=true;if(j===r.a)x.classList.add('ok');else if(j===k)x.classList.add('ko')});
       $('#fbk').innerHTML=`<div class="fb ${ok?'':'ko'} noimg"><div class="tx"><span class="v">${ok?'Bonne réponse !':'Raté'}</span><span class="meta" style="color:var(--fg)">${esc(r.e)}</span><div class="row"><button class="btn pri" id="next">Suivant ›</button>${r.sp?`<a class="btn" href="#fiche-${r.sp.i}" id="tofiche">Fiche</a>`:''}</div></div></div>`;bindNext();upd()});
     return}
+  if(Q.mode==='enquete'){renderEnq(r,B);return}
   B.innerHTML=sonoHTML('qs',{zoom:4})+'<div id="ans"></div><div id="fbk"></div>';
   const st=mountSono('qs',r,{autoplay:true,onPick:Q.mode==='fme'?k=>{$('#fme-v').textContent=k.toFixed(1)+' kHz';$('#fme-ok').disabled=false;st.setMarks([{k,c:'#9fd8c8',t:'Votre choix '+k.toFixed(1)+' kHz'}])}:null});
   const A=$('#ans');
@@ -642,6 +648,34 @@ function render(){
     $$('#ans .choice').forEach((x,j)=>{x.disabled=true;if(good(j))x.classList.add('ok');else if(j===k)x.classList.add('ko')});
     $('#fbk').innerHTML=fbHTML(r,ok,ok?'Bonne réponse !':'Raté',Q.mode==='type'?`<span class="meta">Type : ${esc(r.sp.f.type)} — ${esc(r.sp.f.ac)}</span>`:Q.mode==='groupe'?`<span class="meta">Groupe : ${esc(r.sp.f.grp)}</span>`:`<span class="meta">${esc(r.sp.f.crit)}</span>`);bindNext();upd()});
 }
+/* ---------- enquête acoustique guidée ---------- */
+function renderEnq(r,B){const s=r.sp;const ts=typeSet(s);let pts=0,step=0,pick=null;
+  B.innerHTML=`<div class="enq-steps">${['Forme','Mesure','Groupe','Conclusion'].map((t,k)=>`<span data-k="${k}">${k+1}. ${t}</span>`).join('')}</div>`+sonoHTML('qs',{zoom:4})+'<div id="ans"></div><div id="enq-log"></div><div id="fbk"></div>';
+  const st=mountSono('qs',r,{autoplay:true,onPick:k=>{if(step!==1)return;pick=k;$('#enq-v').textContent=k.toFixed(1)+' kHz';$('#enq-ok').disabled=false;st.setMarks([{k,c:'#9fd8c8',t:'Votre mesure '+k.toFixed(1)+' kHz'}])}});
+  const A=$('#ans'),log=$('#enq-log');
+  const mark=()=>$$('.enq-steps span').forEach(x=>{const k=+x.dataset.k;x.className=k<step?'done':k===step?'on':''});
+  const note=(ok,txt)=>log.insertAdjacentHTML('beforeend',`<div class="enq-fb ${ok?'ok':'ko'}"><b>${ok?'✓':'✗'}</b><span>${txt}</span></div>`);
+  const s0=()=>{step=0;mark();A.innerHTML=`<p class="q" style="margin-top:14px">Étape 1 · Écoutez et regardez : quelle est la forme des cris ?</p><div class="choices c4">${TYPES.map((t,k)=>`<button class="choice" data-k="${k}"><b>${t}</b></button>`).join('')}</div>`;
+    $$('#ans .choice').forEach(b=>b.onclick=()=>{const ok=ts.has(TYPES[+b.dataset.k]);if(ok)pts++;note(ok,`Forme : <b>${esc(s.f.acs||s.f.type)}</b>${ok?'':` (vous : ${TYPES[+b.dataset.k]})`}`);s1()})};
+  const s1=()=>{step=1;mark();A.innerHTML=`<p class="q" style="margin-top:14px">Étape 2 · Touchez le sonogramme au niveau de la FME (le plus fort du cri). Zoomez si besoin.</p><div class="fmeres"><span>Votre mesure : <b id="enq-v">—</b></span><button class="btn pri" id="enq-ok" disabled>Valider</button></div>`;
+    $('#enq-ok').onclick=()=>{const err=Math.abs(pick-r.fme);const ok=err<=3.05;if(ok)pts++;st.setMarks([{k:pick,c:'#9fd8c8',t:'Vous : '+pick.toFixed(1)},{k:r.fme,c:'#f1dcae',t:'FME : '+r.fme+' kHz',dash:true}]);
+      note(ok,`FME ≈ <b>${r.fme} kHz</b> (vous : ${pick.toFixed(1)} kHz, écart ${err.toFixed(1)} kHz${ok?'':' — tolérance 3 kHz'})`);s2()}};
+  const s2=()=>{step=2;mark();A.innerHTML=`<p class="q" style="margin-top:14px">Étape 3 · Forme ${esc(s.f.acs||s.f.type)}, FME vers ${r.fme} kHz : quel groupe ?</p><div class="choices c4">${GROUPS.map((g,k)=>`<button class="choice" data-k="${k}"><span class="dot" style="background:${GC[g]}"></span><b>${g}</b></button>`).join('')}</div>`;
+    $$('#ans .choice').forEach(b=>b.onclick=()=>{const g=GROUPS[+b.dataset.k];const ok=g===s.f.grp;if(ok)pts++;note(ok,`Groupe : <b>${esc(s.f.grp)}</b>${ok?'':` (vous : ${esc(g)})`}`);s3()})};
+  const s3=()=>{step=3;mark();
+    const rivals=SP.filter(o=>o!==s&&o.lvl<=S.level&&o.f.band&&r.fme>=o.f.band[0]-1&&r.fme<=o.f.band[1]+1&&[...typeSet(o)].some(t=>ts.has(t)));
+    let opts=[s,...shuffle(rivals).slice(0,2),...distract(s,4)].filter((x,i,a)=>a.indexOf(x)===i).slice(0,4);opts=shuffle(opts);
+    A.innerHTML=`<p class="q" style="margin-top:14px">Étape 4 · Votre conclusion. Pensez au rythme, à la durée et à l’alternance des cris.</p><div class="choices">${opts.map((o,k)=>`<button class="choice" data-k="${k}"><span><b>${esc(o.fr)}</b><small>FME ${esc(o.f.fme)}</small></span></button>`).join('')}<button class="choice" data-k="-1"><span><b>Indéterminable</b><small>plusieurs espèces possibles</small></span></button></div>`;
+    $$('#ans .choice').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;const ch=k<0?null:opts[k];let ok,msg;
+      if(ch===s){ok=true;msg=`C’est bien <b>${esc(s.fr)}</b>.`+(rivals.length?` Prudence : ${rivals.map(o=>esc(o.fr)).join(', ')} émet aussi dans cette plage ; rythme, durée et alternance permettent de trancher.`:'')}
+      else if(ch===null){const strict=rivals.filter(o=>r.fme>=o.f.band[0]&&r.fme<=o.f.band[1]);ok=strict.length>0;msg=ok?`Réponse prudente acceptée : à cette FME, ${[s,...strict].map(o=>esc(o.fr)).join(' / ')} se recouvrent. C’était <b>${esc(s.fr)}</b>.`:`Ici on pouvait conclure : <b>${esc(s.fr)}</b>${rivals.length?' — les autres espèces de cette forme sont seulement en bordure de plage':' est seule dans cette plage pour ce type de cri'}.`}
+      else{ok=false;msg=`C’était <b>${esc(s.fr)}</b>, pas ${esc(ch.fr)}.`}
+      if(ok)pts++;Q.score+=pts;Q.att+=4;if(pts<3)Q.missed.push(r);record(s,ch===s,ch&&ch!==s?ch:null);
+      $$('#ans .choice').forEach(x=>{x.disabled=true;const kk=+x.dataset.k;if(kk>=0&&opts[kk]===s)x.classList.add('ok');else if(x===b)x.classList.add(ok?'ok':'ko')});
+      note(ok,msg);step=4;mark();
+      $('#fbk').innerHTML=fbHTML(r,pts>=3,`Enquête : ${pts} / 4 étapes réussies`,`<span class="meta">${esc(s.f.crit||'')}</span>`);bindNext();upd()})};
+  s0()}
+
 function bindNext(){$('#next').onclick=()=>{stopAudio();Q.pos++;render();window.scrollTo({top:0,behavior:'smooth'})};const t=$('#tofiche');if(t)t.onclick=()=>{Q.keep=true}}
 function finish(){if(!Q||Q.over)return;Q.over=true;stopAudio();
   const key=Q.mode+S.level;const val=Q.mode==='fme'?Q.score:Math.round(Q.score/Math.max(1,Q.att)*100);let rec=false;
